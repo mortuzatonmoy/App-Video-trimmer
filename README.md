@@ -51,4 +51,3 @@ The FFmpeg core is copied from the pinned npm package at build time and served w
 Vanilla JavaScript, Vite, and the single-thread FFmpeg.wasm core. Range tests use Node's built-in test runner.
 
 FFmpeg and its included codecs retain their upstream licenses; see [FFmpeg.wasm licensing](https://github.com/ffmpegwasm/ffmpeg.wasm#license).
-

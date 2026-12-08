@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101714"><meta name="description" content="A simple, private video cutter. Remove unwanted parts from the beginning, middle or end, then save an MP4."><title>Easy Cut — Keep the good parts</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b9ef7b'/%3E%3Ctext x='9' y='46' font-size='44'%3E✂%3C/text%3E%3C/svg%3E"></head>
+<body>
+<header><a class="brand" href="./"><span class="brand-icon">✂</span> easy<span>cut</span></a><span class="privacy">◈ &nbsp; Your video stays on your device</span><span class="header-label">JUST THE GOOD PARTS.</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">LESS FOOTAGE. MORE MOMENT.</p><h1>A little less.<br><em>A lot better.</em></h1><p class="subtitle">Cut out the parts you don’t need.<br>Keep everything you love.</p></div><div class="intro-note"><span class="note-line"></span><p>No complicated editor.<br>No uploads. Just a clean cut.</p></div></section>
+<div class="workspace">
+<section class="viewer-panel">
+<div class="panel-heading"><span><i class="small-dot"></i> YOUR WORKSPACE</span><button class="text-button" id="change" disabled>Change video</button></div>
+<input id="file" type="file" accept="video/*,.mkv,.mov" hidden>
+<div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a video or drop a video file">
+<div class="film-icon"><span>▶</span></div><h2>Drop your video here</h2><p>Or pick one from your device to get started</p><span class="button primary">Choose a video</span><small>MP4, MOV, WebM & more · Up to 500 MB</small>
+</div>
+<div id="player-wrap" hidden><video id="video" controls playsinline preload="metadata"></video><div class="file-info"><strong id="filename"></strong><span id="filemeta"></span></div></div>
+<div class="timeline-area"><div class="timeline-label"><span id="timeline-title">Your timeline will appear here</span><span id="clock">00:00.0 / 00:00.0</span></div><div id="track" class="track" aria-hidden="true"><div id="track-parts"></div><div id="selection-band"></div><div id="playhead"></div></div><input id="seek" type="range" aria-label="Video position" min="0" max="1" step="0.01" value="0" disabled><div class="legend"><span><i class="keep-key"></i> Keep</span><span><i class="cut-key"></i> Remove</span><span class="legend-hint">Choose the part you want to remove</span></div></div>
+</section>
+<aside class="edit-panel"><div class="panel-heading"><span>MAKE YOUR CUT</span><span class="scissors">✂</span></div><h2>Only what you need.</h2><p class="helper">Select a start and end time for the part you want to remove.</p>
+<fieldset id="editing" disabled>
+<div class="time-fields"><label>FROM <input id="start" type="number" min="0" step="0.1" value="0" aria-label="Cut start in seconds"><small>seconds</small></label><span>—</span><label>TO <input id="end" type="number" min="0" step="0.1" value="0" aria-label="Cut end in seconds"><small>seconds</small></label></div>
+<div class="range-pair"><label>Start <input id="start-range" type="range" min="0" max="1" step="0.01" value="0" aria-label="Cut start handle"></label><label>End <input id="end-range" type="range" min="0" max="1" step="0.01" value="0" aria-label="Cut end handle"></label></div>
+<div class="mark-buttons"><button id="mark-start" class="outline">Set start here</button><button id="mark-end" class="outline">Set end here</button></div>
+<button id="remove" class="remove-button">✂ &nbsp; Remove selected part</button><div class="quick-cuts"><button id="trim-start" class="text-button">Trim before playhead</button><button id="trim-end" class="text-button">Trim after playhead</button></div>
+</fieldset>
+<div class="cuts-heading"><span>Removed parts <b id="cut-count">0</b></span><button id="undo" class="text-button" disabled>Undo</button></div><div id="cuts" class="cuts"><p class="empty-cuts">Nothing removed yet.<br>Your best bits are waiting.</p></div>
+<div class="summary"><span>Final duration</span><strong id="final-duration">—</strong></div><button id="preview" class="outline wide" disabled>▶ &nbsp; Preview your cut</button><button id="export" class="primary wide" disabled>Save video <span>MP4</span></button><button id="cancel" class="outline wide" hidden>Cancel export</button><progress id="progress" max="100" value="0" hidden></progress><p id="status" class="status" role="status" aria-live="polite">Choose a video to get started.</p><a id="download" class="download" hidden>Download your video again</a>
+</aside>
+</div>
+<footer><span>One video. A few cuts. That’s it.</span><span>Made for the moments worth keeping.</span></footer>
+</main><script type="module" src="/src/main.js"></script></body></html>
