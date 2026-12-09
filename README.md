@@ -1,15 +1,32 @@
 # Easy Cut
 
-A small, private video cutter for **mortuzatonmoy**. Remove unwanted footage at the beginning, middle or end, and download the remaining parts as one MP4.
+A private, visual timeline video cutter for **mortuzatonmoy**. Split clips, select unwanted parts and ripple delete them, then export one MP4. The interaction is inspired by desktop timeline editors, with a focused single-video workflow.
+
+**[Open Easy Cut](https://mortuzatonmoy.github.io/easy-video-cutter/)**
 
 ## ব্যবহার
 
 1. **Choose a video** দিয়ে ভিডিও নিন, অথবা টেনে এনে ছাড়ুন।
-2. **FROM / TO**-তে বাদ দেওয়ার অংশের সময় দিন (সেকেন্ডে)। স্লাইডার বা **Set start/end here**-ও ব্যবহার করতে পারেন।
-3. **Remove selected part** চাপুন। প্রয়োজন হলে আরও অংশ বাদ দিন।
-4. **Preview your cut** দিয়ে দেখুন, তারপর **Save video** চাপুন।
+2. Timeline-এর ruler-এ ক্লিক বা drag করে playhead বসান। **Split at playhead** চাপুন। বাদ দেওয়ার অংশের দুই পাশে এভাবে split করুন।
+3. **Select** tool দিয়ে অপ্রয়োজনীয় clip-এ ক্লিক করুন, তারপর **Delete clip** চাপুন। খালি জায়গা নিজে থেকে বন্ধ হয়ে বাকি clip জোড়া লাগবে।
+4. Play দিয়ে edited sequence দেখুন, তারপর **Export MP4** চাপুন।
 
-শুরুর বা শেষের অংশ সরাতে ভিডিওর নির্দিষ্ট জায়গায় গিয়ে **Trim before/after playhead** ব্যবহার করুন। ভুল হলে **Undo**, অথবা removed part-এর পাশে **×** চাপুন।
+**Razor** tool বেছে timeline-এর clip-এ সরাসরি ক্লিক করেও split করতে পারবেন। শুরুর বা শেষের অংশ সরাতে একবার split করে অপ্রয়োজনীয় পাশটি delete করুন। ভুল হলে **Undo / Redo** আছে। Zoom বাড়িয়ে ছোট অংশ কাটতে পারবেন।
+
+### Shortcuts
+
+| Key | Action |
+| --- | --- |
+| `V` | Select tool |
+| `C` | Razor tool — click a clip to split |
+| `Ctrl/Cmd + K` or `Ctrl/Cmd + B` | Split at playhead |
+| `Delete` / `Backspace` | Delete selected clip and close the gap |
+| `Space` | Play / pause the edited sequence |
+| `Ctrl/Cmd + Z` | Undo |
+| `Ctrl/Cmd + Shift + Z` | Redo |
+| Left / right arrow | Move playhead 0.1 seconds (Shift: 1 second) |
+
+Shortcuts do not intercept typing in input fields. The Playhead field accepts seconds in the **edited sequence**. The inspector shows timestamps in the **original source**. Audio remains linked to video; the A1 strip represents source audio if present, not a waveform. Only one source video is edited at a time.
 
 ## Run locally
 
