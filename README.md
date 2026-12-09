@@ -7,11 +7,13 @@ A private, visual timeline video cutter for **mortuzatonmoy**. Split clips, sele
 ## ব্যবহার
 
 1. **Choose a video** দিয়ে ভিডিও নিন, অথবা টেনে এনে ছাড়ুন।
-2. Timeline-এর ruler-এ ক্লিক বা drag করে playhead বসান। **Split at playhead** চাপুন। বাদ দেওয়ার অংশের দুই পাশে এভাবে split করুন।
-3. **Select** tool দিয়ে অপ্রয়োজনীয় clip-এ ক্লিক করুন, তারপর **Delete clip** চাপুন। খালি জায়গা নিজে থেকে বন্ধ হয়ে বাকি clip জোড়া লাগবে।
-4. Play দিয়ে edited sequence দেখুন, তারপর **Export MP4** চাপুন।
+2. Timeline-এর ruler-এ ক্লিক বা drag করে playhead বসান। **Split** চাপুন। বাদ দেওয়ার অংশের দুই পাশে এভাবে split করুন।
+3. সরাসরি অপ্রয়োজনীয় clip-এ ক্লিক করুন, তারপর **Delete** চাপুন। খালি জায়গা নিজে থেকে বন্ধ হয়ে বাকি clip জোড়া লাগবে।
+4. Play দিয়ে edited sequence দেখুন, তারপর **Save video** চাপুন।
 
-**Razor** tool বেছে timeline-এর clip-এ সরাসরি ক্লিক করেও split করতে পারবেন। শুরুর বা শেষের অংশ সরাতে একবার split করে অপ্রয়োজনীয় পাশটি delete করুন। ভুল হলে **Undo / Redo** আছে। Zoom বাড়িয়ে ছোট অংশ কাটতে পারবেন।
+**More options** খুলে **Razor** tool বেছে timeline-এর clip-এ সরাসরি ক্লিক করেও split করতে পারবেন। শুরুর বা শেষের অংশ সরাতে একবার split করে অপ্রয়োজনীয় পাশটি delete করুন। ভুল হলে **Undo / Redo** আছে। Zoom বাড়িয়ে ছোট অংশ কাটতে পারবেন।
+
+Mobile layout uses a single video track, large touch controls and a seek slider. Tap a clip to select it; use Split, Delete and Undo without a keyboard. More options holds zoom, Razor, exact time and clip details. Closing it returns to selection mode. Audio stays linked even though its separate track is hidden.
 
 ### Shortcuts
 

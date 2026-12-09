@@ -84,7 +84,7 @@ function renderTimeline(){
       const t=event.detail?pointerTime(event):clipOffset;
       selectedId=clip.id;seekSequence(t);updateSelection();
       if(tool==='razor'&&event.detail)split(t);
-      else message('Clip selected. Press Delete to remove it, or split at the playhead.');
+      else message('Clip selected. Tap Delete to remove it.');
     };
     $('clips').append(button);offset+=clip.end-clip.start;
   });
@@ -126,6 +126,7 @@ $('ruler').onpointermove=event=>{if(scrubbing)seekSequence(pointerTime(event));}
 for(const event of ['pointerup','pointercancel','lostpointercapture'])$('ruler').addEventListener(event,()=>{scrubbing=false;});
 $('seek').oninput=()=>seekSequence(Number($('seek').value));
 $('position').onchange=()=>{seekSequence(Number($('position').value));$('position').value=position.toFixed(2);};
+$('more-options').ontoggle=()=>{if(!$('more-options').open)setTool('select');};
 $('zoom').oninput=renderTimeline;$('fit').onclick=()=>{$('zoom').value='1';$('timeline-scroll').scrollLeft=0;renderTimeline();};
 new ResizeObserver(()=>renderTimeline()).observe($('timeline-scroll'));
 $('select-tool').onclick=()=>setTool('select');$('razor-tool').onclick=()=>setTool('razor');
@@ -201,7 +202,7 @@ function openFile(selected){
     if(version!==loadVersion)return;
     if(!Number.isFinite(video.duration)||video.duration<.05){failVideo();return;}
     sourceDuration=video.duration;selectedId=`clip-${++nextId}`;clips=[{id:selectedId,start:0,end:sourceDuration}];
-    renderTimeline();seekSequence(0);message('Move the playhead, Split at both ends, select the unwanted clip, then Delete.');makeThumbnails(sourceURL,version);
+    renderTimeline();seekSequence(0);message('Split at both ends of the unwanted part. Tap that clip, then Delete.');makeThumbnails(sourceURL,version);
   };
   video.onerror=failVideo;video.src=sourceURL;$('filename').textContent=file.name;$('dropzone').hidden=true;$('player-wrap').hidden=false;
   renderTimeline();message('Opening your video…');
